@@ -1,5 +1,4 @@
-use std::{ collections::HashMap, str::FromStr, time::Duration };
-use progress_timer::time_function;
+use std::{collections::HashMap, str::FromStr };
 
 #[derive(Clone, Copy, Debug)]
 struct Movement {
@@ -68,12 +67,12 @@ impl Grid {
                 self.antennas
                     .iter()
                     .enumerate()
-                    .filter(
-                        move |&(idx_2, antenna_2)|
-                            idx_1 < idx_2 && antenna_1.frequency == antenna_2.frequency
-                    )
-                    .map(move |(idx_2, _)| {
-                        AntennaPair { antenna1_idx: idx_1, antenna2_idx: idx_2 }
+                    .filter(move |&(idx_2, antenna_2)| {
+                        idx_1 < idx_2 && antenna_1.frequency == antenna_2.frequency
+                    })
+                    .map(move |(idx_2, _)| AntennaPair {
+                        antenna1_idx: idx_1,
+                        antenna2_idx: idx_2,
                     })
             })
             .collect()
@@ -143,16 +142,24 @@ impl FromStr for Grid {
                     .filter(|&(_, c)| c != '.')
                     .map(move |(col, c)| {
                         let pos = Position { row: row, col: col };
-                        let antenna = Antenna { position: pos, frequency: c };
+                        let antenna = Antenna {
+                            position: pos,
+                            frequency: c,
+                        };
                         antenna
                     })
             })
             .collect();
 
-        Ok(Grid { rows: rows, cols: cols, antinodes: cells, antennas: antennas })
+        Ok(Grid {
+            rows: rows,
+            cols: cols,
+            antinodes: cells,
+            antennas: antennas,
+        })
     }
 }
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let mut grid = Grid::from_str(input).unwrap();
     let pairs = grid.make_antenna_pairs();
     pairs.iter().for_each(|&pair| grid.add_antinode(pair, true));
@@ -160,14 +167,19 @@ fn part1(input: &str) -> usize {
     grid.antinodes.len()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let mut grid = Grid::from_str(input).unwrap();
     let pairs = grid.make_antenna_pairs();
-    pairs.iter().for_each(|&pair| grid.add_antinode(pair, false));
+    pairs
+        .iter()
+        .for_each(|&pair| grid.add_antinode(pair, false));
 
     let mut group: HashMap<char, Vec<Position>> = HashMap::new();
     grid.antennas.iter().for_each(|antenna| {
-        group.entry(antenna.frequency).or_default().push(antenna.position);
+        group
+            .entry(antenna.frequency)
+            .or_default()
+            .push(antenna.position);
     });
     let no_mov = Movement { drow: 0, dcol: 0 };
     group
@@ -183,24 +195,3 @@ fn part2(input: &str) -> usize {
     grid.antinodes.len()
 }
 
-fn main() {
-    let is_test = false;
-
-    let input = aoc_utils::get_input_for_day(is_test);
-
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}

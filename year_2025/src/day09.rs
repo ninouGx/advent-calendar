@@ -1,6 +1,4 @@
-use std::time::Duration;
-use aoc_utils::{ Position, create_pairs };
-use progress_timer::time_function;
+use aoc_utils::{Position, create_pairs};
 use rayon::prelude::*;
 
 struct Rectangle {
@@ -60,11 +58,8 @@ fn is_inside_polygon(pos: &Position, polygon: &Vec<Position>) -> bool {
     crossing_count % 2 == 1
 }
 
-fn part1(input: &str) -> usize {
-    let positions: Vec<Position> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+pub fn part1(input: &str) -> usize {
+    let positions: Vec<Position> = input.lines().map(|line| line.parse().unwrap()).collect();
     create_pairs(&positions)
         .into_iter()
         .map(|(pos1, pos2)| {
@@ -78,19 +73,16 @@ fn part1(input: &str) -> usize {
 }
 
 fn part2_original(input: &str) -> usize {
-    use std::sync::atomic::{ AtomicUsize, Ordering };
     use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
-    let mut red_positions: Vec<Position> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+    let mut red_positions: Vec<Position> =
+        input.lines().map(|line| line.parse().unwrap()).collect();
     red_positions.push(red_positions[0].clone());
 
     // Build the full perimeter (for validation) - optimized with capacity hint
-    let mut green_positions: std::collections::HashSet<Position> = std::collections::HashSet::with_capacity(
-        red_positions.len() * 100
-    );
+    let mut green_positions: std::collections::HashSet<Position> =
+        std::collections::HashSet::with_capacity(red_positions.len() * 100);
     green_positions.extend(red_positions.iter().cloned());
 
     red_positions.windows(2).for_each(|pair| {
@@ -114,7 +106,10 @@ fn part2_original(input: &str) -> usize {
     candidate_positions.dedup();
 
     let total_pairs = (candidate_positions.len() * (candidate_positions.len() - 1)) / 2;
-    println!("ORIGINAL APPROACH: Checking {} vertex pairs...", total_pairs);
+    println!(
+        "ORIGINAL APPROACH: Checking {} vertex pairs...",
+        total_pairs
+    );
     println!("This uses the slow point-by-point validation method.");
     println!("Progress updates every 1%:\n");
 
@@ -129,7 +124,10 @@ fn part2_original(input: &str) -> usize {
             let current = progress_counter.fetch_add(1, Ordering::Relaxed);
             if current % progress_interval == 0 && current > 0 {
                 let progress = (current * 100) / total_pairs;
-                eprintln!("Progress: {}% ({}/{} pairs)", progress, current, total_pairs);
+                eprintln!(
+                    "Progress: {}% ({}/{} pairs)",
+                    progress, current, total_pairs
+                );
             }
 
             // Skip invalid rectangles early
@@ -144,9 +142,18 @@ fn part2_original(input: &str) -> usize {
 
             // Early filtering: check the 4 corners first (fast rejection)
             let corners = [
-                Position { x: x_start, y: y_start },
-                Position { x: x_end, y: y_start },
-                Position { x: x_start, y: y_end },
+                Position {
+                    x: x_start,
+                    y: y_start,
+                },
+                Position {
+                    x: x_end,
+                    y: y_start,
+                },
+                Position {
+                    x: x_start,
+                    y: y_end,
+                },
                 Position { x: x_end, y: y_end },
             ];
 
@@ -177,29 +184,23 @@ fn part2_original(input: &str) -> usize {
         .max()
         .unwrap_or(0);
 
-    println!("Progress: 100% ({}/{} pairs) - COMPLETE!", total_pairs, total_pairs);
+    println!(
+        "Progress: 100% ({}/{} pairs) - COMPLETE!",
+        total_pairs, total_pairs
+    );
     max_area
 }
 
-fn part2(input: &str) -> usize {
-    let mut polygon: Vec<Position> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+pub fn part2(input: &str) -> usize {
+    let mut polygon: Vec<Position> = input.lines().map(|line| line.parse().unwrap()).collect();
     polygon.push(polygon[0].clone());
 
     // Step 1: Extract unique x and y coordinates (coordinate compression)
-    let mut unique_x: Vec<i32> = polygon
-        .iter()
-        .map(|p| p.x)
-        .collect();
+    let mut unique_x: Vec<i32> = polygon.iter().map(|p| p.x).collect();
     unique_x.sort_unstable();
     unique_x.dedup();
 
-    let mut unique_y: Vec<i32> = polygon
-        .iter()
-        .map(|p| p.y)
-        .collect();
+    let mut unique_y: Vec<i32> = polygon.iter().map(|p| p.y).collect();
     unique_y.sort_unstable();
     unique_y.dedup();
 
@@ -211,12 +212,15 @@ fn part2(input: &str) -> usize {
     // Mark all points in the polygon (boundary + interior)
     for (comp_y, &actual_y) in unique_y.iter().enumerate() {
         for (comp_x, &actual_x) in unique_x.iter().enumerate() {
-            let pos = Position { x: actual_x, y: actual_y };
+            let pos = Position {
+                x: actual_x,
+                y: actual_y,
+            };
 
             // Check if this point is on the boundary or inside
             let on_boundary = polygon
                 .windows(2)
-                .any(|edge| { is_point_on_segment(&pos, edge[0], edge[1]) });
+                .any(|edge| is_point_on_segment(&pos, edge[0], edge[1]));
 
             let inside = !on_boundary && is_inside_polygon(&pos, &polygon);
 
@@ -284,25 +288,6 @@ fn is_point_on_segment(point: &Position, start: Position, end: Position) -> bool
     x_in_range && y_in_range
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2_original(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -313,7 +298,8 @@ mod tests {
         let input = r#"
 2,5
 11,1
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 50);
     }
@@ -324,7 +310,8 @@ mod tests {
 another
 test
 case
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -340,7 +327,8 @@ case
 2,5
 2,3
 7,3
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 24);
     }
@@ -351,7 +339,8 @@ case
 another
 part2
 case
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -362,7 +351,8 @@ case
 edge
 case
 test
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

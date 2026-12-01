@@ -6,8 +6,6 @@ struct Direction {
 
 const XMAS: &str = "XMAS";
 const MAS: &str = "MAS";
-const INPUT: &str = include_str!("../data/day04_input.txt");
-//const INPUT: &str = include_str!("../data/test/day04_test_input.txt");
 
 fn is_in_bound(grid: &[Vec<char>], row: i32, col: i32) -> bool {
     let rows = grid.len() as i32;
@@ -22,16 +20,14 @@ fn is_word_at_in_direction(
     start_row: usize,
     star_col: usize,
     dx: i32,
-    dy: i32
+    dy: i32,
 ) -> bool {
-    word.chars()
-        .enumerate()
-        .all(|(index, ch)| {
-            let x: i32 = (start_row as i32) + (index as i32) * dy;
-            let y: i32 = (star_col as i32) + (index as i32) * dx;
+    word.chars().enumerate().all(|(index, ch)| {
+        let x: i32 = (start_row as i32) + (index as i32) * dy;
+        let y: i32 = (star_col as i32) + (index as i32) * dx;
 
-            is_in_bound(grid, x, y) && grid[x as usize][y as usize] == ch
-        })
+        is_in_bound(grid, x, y) && grid[x as usize][y as usize] == ch
+    })
 }
 
 fn is_word_at_in_direction_in_x(
@@ -39,7 +35,7 @@ fn is_word_at_in_direction_in_x(
     word: &str,
     start_row: usize,
     start_col: usize,
-    direction_x: (Direction, Direction)
+    direction_x: (Direction, Direction),
 ) -> bool {
     let (dir1, dir2) = direction_x;
 
@@ -53,9 +49,8 @@ fn is_word_at_in_direction_in_x(
     let shift_back_dx_2: i32 = (start_col as i32) - (shift_start_col_2 as i32);
     let shift_back_dy_2: i32 = (start_row as i32) - (shift_start_row_2 as i32);
 
-    if
-        !is_in_bound(grid, shift_start_row_1, shift_start_col_1) ||
-        !is_in_bound(grid, shift_start_row_2, shift_start_col_2)
+    if !is_in_bound(grid, shift_start_row_1, shift_start_col_1)
+        || !is_in_bound(grid, shift_start_row_2, shift_start_col_2)
     {
         return false;
     }
@@ -65,7 +60,7 @@ fn is_word_at_in_direction_in_x(
         shift_start_row_1 as usize,
         shift_start_col_1 as usize,
         shift_back_dx_1,
-        shift_back_dy_1
+        shift_back_dy_1,
     );
 
     let second_half = is_word_at_in_direction(
@@ -74,7 +69,7 @@ fn is_word_at_in_direction_in_x(
         shift_start_row_2 as usize,
         shift_start_col_2 as usize,
         shift_back_dx_2,
-        shift_back_dy_2
+        shift_back_dy_2,
     );
     first_half && second_half
 }
@@ -86,11 +81,9 @@ fn nb_occurences(grid: &[Vec<char>], word: &str, directions: &[Direction]) -> us
     (0..rows)
         .flat_map(|row| (0..cols).map(move |col| (row, col)))
         .flat_map(|(row, col)| {
-            directions
-                .iter()
-                .map(move |direction| {
-                    is_word_at_in_direction(grid, word, row, col, direction.dx, direction.dy)
-                })
+            directions.iter().map(move |direction| {
+                is_word_at_in_direction(grid, word, row, col, direction.dx, direction.dy)
+            })
         })
         .filter(|&found| found)
         .count()
@@ -99,7 +92,7 @@ fn nb_occurences(grid: &[Vec<char>], word: &str, directions: &[Direction]) -> us
 fn nb_occurences_in_x(
     grid: &[Vec<char>],
     word: &str,
-    directions: &[(Direction, Direction)]
+    directions: &[(Direction, Direction)],
 ) -> usize {
     let rows: usize = grid.len();
     let cols: usize = grid[0].len();
@@ -108,26 +101,36 @@ fn nb_occurences_in_x(
         .flat_map(|row| (0..cols).map(move |col| (row, col)))
         .filter(|&(row, col)| grid[row][col] == 'A')
         .flat_map(|(row, col)| {
-            directions
-                .iter()
-                .map(move |&direction_x| {
-                    is_word_at_in_direction_in_x(grid, word, row, col, direction_x)
-                })
+            directions.iter().map(move |&direction_x| {
+                is_word_at_in_direction_in_x(grid, word, row, col, direction_x)
+            })
         })
         .filter(|&found| found)
         .count()
 }
 
+fn parse_grid(input: &str) -> Vec<Vec<char>> {
+    input.lines().map(|line| line.chars().collect()).collect()
+}
+
+pub fn part1(input: &str) -> usize {
+    resolve_part_one(&parse_grid(input))
+}
+
+pub fn part2(input: &str) -> usize {
+    resolve_part_two(&parse_grid(input))
+}
+
 fn resolve_part_one(grid: &[Vec<char>]) -> usize {
     let directions: [Direction; 8] = [
-        Direction { dx: 0, dy: 1 }, // Horizontal
-        Direction { dx: 1, dy: 0 }, // Vertical
-        Direction { dx: 1, dy: 1 }, // Diagonal down-right
-        Direction { dx: -1, dy: 1 }, // Diagonal up-right
-        Direction { dx: 0, dy: -1 }, // Horizontal backwards
-        Direction { dx: -1, dy: 0 }, // Vertical upwards
+        Direction { dx: 0, dy: 1 },   // Horizontal
+        Direction { dx: 1, dy: 0 },   // Vertical
+        Direction { dx: 1, dy: 1 },   // Diagonal down-right
+        Direction { dx: -1, dy: 1 },  // Diagonal up-right
+        Direction { dx: 0, dy: -1 },  // Horizontal backwards
+        Direction { dx: -1, dy: 0 },  // Vertical upwards
         Direction { dx: -1, dy: -1 }, // Diagonal up-left
-        Direction { dx: 1, dy: -1 }, // Diagonal down-left
+        Direction { dx: 1, dy: -1 },  // Diagonal down-left
     ];
 
     nb_occurences(grid, XMAS, &directions)
@@ -135,10 +138,10 @@ fn resolve_part_one(grid: &[Vec<char>]) -> usize {
 
 fn resolve_part_two(grid: &[Vec<char>]) -> usize {
     let directions: [Direction; 4] = [
-        Direction { dx: 1, dy: 1 }, // Diagonal down-right
-        Direction { dx: -1, dy: 1 }, // Diagonal up-right
+        Direction { dx: 1, dy: 1 },   // Diagonal down-right
+        Direction { dx: -1, dy: 1 },  // Diagonal up-right
         Direction { dx: -1, dy: -1 }, // Diagonal up-left
-        Direction { dx: 1, dy: -1 }, // Diagonal down-left
+        Direction { dx: 1, dy: -1 },  // Diagonal down-left
     ];
 
     let all_directions_pairs: Vec<(Direction, Direction)> = directions
@@ -154,32 +157,20 @@ fn resolve_part_two(grid: &[Vec<char>]) -> usize {
     nb_occurences_in_x(grid, MAS, &all_directions_pairs)
 }
 
-fn main() {
-    let grid: Vec<Vec<char>> = INPUT.lines()
-        .map(|line| line.chars().collect())
-        .collect();
-
-    let nb_xmas = resolve_part_one(&grid);
-    println!("Number of XMAS: {}", nb_xmas);
-
-    let nb_x_mas = resolve_part_two(&grid);
-    println!("Number of X-MAS: {}", nb_x_mas);
-}
 
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn test_resolve_part_one() {
-        let input = "\
+        let input = r#"
 XMAS
 ...A
 ...M
-...X";
-        let grid: Vec<Vec<char>> = input
-            .lines()
-            .map(|line| line.chars().collect())
-            .collect();
+...X
+"#
+        .trim();
+        let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let result = resolve_part_one(&grid);
         assert_eq!(result, 2);
@@ -187,14 +178,13 @@ XMAS
 
     #[test]
     fn test_resolve_part_two() {
-        let input = "\
+        let input = r#"
 M.S
 .A.
-M.S";
-        let grid: Vec<Vec<char>> = input
-            .lines()
-            .map(|line| line.chars().collect())
-            .collect();
+M.S
+"#
+        .trim();
+        let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let result = resolve_part_two(&grid);
         assert_eq!(result, 1);
@@ -202,14 +192,13 @@ M.S";
 
     #[test]
     fn test_resolve_part_two_no_x_mas() {
-        let input = "\
+        let input = r#"
 M.S
 .A.
-M..";
-        let grid: Vec<Vec<char>> = input
-            .lines()
-            .map(|line| line.chars().collect())
-            .collect();
+M..
+"#
+        .trim();
+        let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let result = resolve_part_two(&grid);
         assert_eq!(result, 0);
@@ -217,14 +206,13 @@ M..";
 
     #[test]
     fn test_resolve_part_two_multiple_x_mas() {
-        let input = "\
+        let input = r#"
 M.S.M.S
 .A...A.
-M.S.M.S";
-        let grid: Vec<Vec<char>> = input
-            .lines()
-            .map(|line| line.chars().collect())
-            .collect();
+M.S.M.S
+"#
+        .trim();
+        let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let result = resolve_part_two(&grid);
         assert_eq!(result, 2);
@@ -232,14 +220,13 @@ M.S.M.S";
 
     #[test]
     fn test_resolve_part_two_three() {
-        let input = "\
+        let input = r#"
 M.M
 .A.
-S.S";
-        let grid: Vec<Vec<char>> = input
-            .lines()
-            .map(|line| line.chars().collect())
-            .collect();
+S.S
+"#
+        .trim();
+        let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let result = resolve_part_two(&grid);
         assert_eq!(result, 1);

@@ -1,7 +1,9 @@
-use std::{ collections::{ HashMap, HashSet, VecDeque }, str::FromStr, time::Duration };
-use progress_timer::time_function;
-use rayon::iter::{ IntoParallelRefIterator, ParallelIterator };
+use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use std::sync::Mutex;
+use std::{
+    collections::{HashMap, HashSet, VecDeque},
+    str::FromStr,
+};
 
 #[derive(Hash, PartialEq, Eq, Clone, Copy, Debug, PartialOrd, Ord)]
 struct Pos(u32, u32);
@@ -33,7 +35,11 @@ impl Grid {
             return vec![];
         }
 
-        let height = if self.nines.contains(&pos) { 9 } else { *self.map.get(&pos).unwrap() };
+        let height = if self.nines.contains(&pos) {
+            9
+        } else {
+            *self.map.get(&pos).unwrap()
+        };
 
         self.get_neighbors(pos)
             .iter()
@@ -97,12 +103,11 @@ impl FromStr for Grid {
         let mut nines: HashSet<Pos> = HashSet::new();
 
         for (y, line) in s.lines().enumerate() {
-            for (x, c) in line
-                .chars()
-                .enumerate()
-                .filter(|(_, c)| c.is_ascii_digit()) {
+            for (x, c) in line.chars().enumerate().filter(|(_, c)| c.is_ascii_digit()) {
                 let pos = Pos(y as u32, x as u32);
-                let value = c.to_digit(10).ok_or_else(|| format!("Invalid digit: {}", c))?;
+                let value = c
+                    .to_digit(10)
+                    .ok_or_else(|| format!("Invalid digit: {}", c))?;
                 match value {
                     0 => {
                         zeros.insert(pos);
@@ -121,7 +126,7 @@ impl FromStr for Grid {
     }
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let grid = Grid::from_str(input).unwrap();
     let rechable_nines: Mutex<HashMap<Pos, NineSet>> = Mutex::new(HashMap::new());
 
@@ -131,13 +136,19 @@ fn part1(input: &str) -> usize {
         let mut queue: VecDeque<Pos> = VecDeque::new();
         queue.push_back(nine);
 
-        local_reachable.entry(nine).or_insert_with(HashSet::new).insert(nine);
+        local_reachable
+            .entry(nine)
+            .or_insert_with(HashSet::new)
+            .insert(nine);
 
         while let Some(current_pos) = queue.pop_front() {
             let neighbors = grid.get_neighbors_minus_one(current_pos);
             for neighbor in neighbors {
                 if visited.insert(neighbor) {
-                    local_reachable.entry(neighbor).or_insert_with(HashSet::new).insert(nine);
+                    local_reachable
+                        .entry(neighbor)
+                        .or_insert_with(HashSet::new)
+                        .insert(nine);
 
                     queue.push_back(neighbor);
                 }
@@ -168,7 +179,7 @@ fn part1(input: &str) -> usize {
         .sum()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let grid = Grid::from_str(input).unwrap();
     grid.zeros
         .par_iter()
@@ -176,25 +187,6 @@ fn part2(input: &str) -> usize {
         .sum()
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -202,93 +194,109 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "\
-0123456789";
+        let input = r#"
+0123456789
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 1);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "\
+        let input = r#"
 ...0...
 ...1...
 ...2...
 6543456
 7.....7
 8.....8
-9.....9";
+9.....9
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 2);
     }
 
     #[test]
     fn test_part1_example3() {
-        let input = "\
+        let input = r#"
 10..9..
 2...8..
 3...7..
 4567654
 ...8..3
 ...9..2
-.....01";
+.....01
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 3);
     }
 
     #[test]
     fn test_part1_no_score() {
-        let input = "\
-950";
+        let input = r#"
+950
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
+        let input = r#"
 .....0.
 ..4321.
 ..5..2.
 ..6543.
 ..7..4.
 ..8765.
-..9....";
+..9....
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 3);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
+        let input = r#"
 ..90..9
 ...1.98
 ...2..7
 6543456
 765.987
 876....
-987....";
+987....
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 13);
     }
 
     #[test]
     fn test_part2_example3() {
-        let input = "\
+        let input = r#"
 012345
 123456
 234567
 345678
 4.6789
-56789.";
+56789.
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 227);
     }
 
     #[test]
     fn test_part2_no_score() {
-        let input = "\
-012345679";
+        let input = r#"
+012345679
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

@@ -1,11 +1,10 @@
 [package]
 name = "year_2025"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
 
 [dependencies]
-progress_timer = { git = "https://github.com/ninouGx/progress_timer" }
-aoc_utils = { path = "../aoc_utils" }
-fancy-regex = "0.16.2"
-rayon = "1.11.0"
-good_lp = "1.14.2"
+aoc_utils.workspace = true
+fancy-regex.workspace = true
+rayon.workspace = true
+good_lp.workspace = true

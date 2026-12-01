@@ -1,8 +1,7 @@
 [package]
 name = "year_2026"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
 
 [dependencies]
-progress_timer = { git = "https://github.com/ninouGx/progress_timer" }
-aoc_utils = { path = "../aoc_utils" }
+aoc_utils.workspace = true

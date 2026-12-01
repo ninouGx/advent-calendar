@@ -1,5 +1,5 @@
+use crate::{Direction, Position};
 use std::str::FromStr;
-use crate::{ Direction, Position };
 
 pub struct Grid {
     pub data: Vec<char>,
@@ -47,27 +47,21 @@ impl Grid {
             .filter_map(|dir| self.check_position(pos, &dir))
             .collect()
     }
+
 }
 
 impl FromStr for Grid {
     type Err = String;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let cols = s
-            .lines()
-            .next()
-            .map(|l| l.len())
-            .unwrap_or(0);
+        let cols = s.lines().next().map(|l| l.len()).unwrap_or(0);
         let rows = s.lines().count();
 
         if rows == 0 {
             return Err("Empty grid".to_string());
         }
 
-        let data: Vec<char> = s
-            .lines()
-            .flat_map(|line| line.chars())
-            .collect();
+        let data: Vec<char> = s.lines().flat_map(|line| line.chars()).collect();
 
         Ok(Grid { data, rows, cols })
     }

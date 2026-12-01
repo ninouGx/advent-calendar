@@ -35,12 +35,19 @@ impl Direction {
             Direction::SouthWest,
             Direction::West,
             Direction::NorthWest,
-        ].into_iter()
+        ]
+        .into_iter()
     }
 
     /// Returns an iterator over the 4 cardinal directions (N, E, S, W)
     pub fn cardinals() -> impl Iterator<Item = Direction> {
-        [Direction::North, Direction::East, Direction::South, Direction::West].into_iter()
+        [
+            Direction::North,
+            Direction::East,
+            Direction::South,
+            Direction::West,
+        ]
+        .into_iter()
     }
 
     /// Returns an iterator over the 4 diagonal directions (NE, SE, SW, NW)
@@ -50,6 +57,7 @@ impl Direction {
             Direction::SouthEast,
             Direction::SouthWest,
             Direction::NorthWest,
-        ].into_iter()
+        ]
+        .into_iter()
     }
 }

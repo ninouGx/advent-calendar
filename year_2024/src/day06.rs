@@ -1,9 +1,7 @@
-use std::collections::HashSet;
-use std::ops::Add;
-use std::time::Duration;
 use rayon::iter::ParallelIterator;
 use rayon::prelude::IntoParallelIterator;
-use progress_timer::time_function;
+use std::collections::HashSet;
+use std::ops::Add;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
 enum Direction {
@@ -49,7 +47,10 @@ struct Coordinate {
 impl Add for Coordinate {
     type Output = Self;
     fn add(self, rhs: Self) -> Self::Output {
-        Coordinate { row: self.row + rhs.row, col: self.col + rhs.col }
+        Coordinate {
+            row: self.row + rhs.row,
+            col: self.col + rhs.col,
+        }
     }
 }
 
@@ -64,34 +65,36 @@ impl MapData {
         let map = input
             .lines()
             .enumerate()
-            .map(|(x, line)|
-                line
-                    .chars()
+            .map(|(x, line)| {
+                line.chars()
                     .enumerate()
-                    .map(|(y, c)| {
-                        match c {
-                            '^' => {
-                                coord = Coordinate { row: x as isize, col: y as isize };
-                                MapElement::PATH
-                            }
-                            '#' => MapElement::OBSTACLE,
-                            _ => MapElement::EMPTY,
+                    .map(|(y, c)| match c {
+                        '^' => {
+                            coord = Coordinate {
+                                row: x as isize,
+                                col: y as isize,
+                            };
+                            MapElement::PATH
                         }
+                        '#' => MapElement::OBSTACLE,
+                        _ => MapElement::EMPTY,
                     })
                     .collect()
-            )
+            })
             .collect();
 
-        MapData { matrix: map, pos: coord }
+        MapData {
+            matrix: map,
+            pos: coord,
+        }
     }
 }
 
 fn move_in_direction(dir: Direction, map_data: &mut MapData) -> bool {
     let vector = dir.movement();
     let upcoming_pos = map_data.pos + vector;
-    let can_move =
-        map_data.matrix[upcoming_pos.row as usize][upcoming_pos.col as usize] !=
-        MapElement::OBSTACLE;
+    let can_move = map_data.matrix[upcoming_pos.row as usize][upcoming_pos.col as usize]
+        != MapElement::OBSTACLE;
     if can_move {
         map_data.matrix[map_data.pos.row as usize][map_data.pos.col as usize] = MapElement::PATH;
         map_data.pos = upcoming_pos;
@@ -113,7 +116,7 @@ fn can_move_outside(dir: Direction, map_data: &mut MapData) -> bool {
     can_go_outside
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let mut current_dir = Direction::UP;
     let mut map = MapData::new(input);
     while !can_move_outside(current_dir, &mut map) {
@@ -157,15 +160,16 @@ fn is_loop_with_obstacle(input: &str, obstacle_pos: Coordinate) -> bool {
     }
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let map_data = MapData::new(input);
-    let empty_positions: Vec<Coordinate> = map_data.matrix
+    let empty_positions: Vec<Coordinate> = map_data
+        .matrix
         .iter()
         .enumerate()
         .flat_map(|(row, line)| {
             line.iter()
                 .enumerate()
-                .filter(|(_, &elem)| elem == MapElement::EMPTY)
+                .filter(|&(_, &elem)| elem == MapElement::EMPTY)
                 .map(move |(col, _)| Coordinate {
                     row: row as isize,
                     col: col as isize,
@@ -179,27 +183,6 @@ fn part2(input: &str) -> usize {
         .count()
 }
 
-fn main() {
-    let is_test = false;
-
-    let input = aoc_utils::get_input_for_day(is_test);
-
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {

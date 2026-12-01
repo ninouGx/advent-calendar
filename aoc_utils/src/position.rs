@@ -30,14 +30,8 @@ impl FromStr for Position {
         if parts.len() != 2 {
             return Err(format!("Invalid position string: {}", s));
         }
-        let x = parts[0]
-            .trim()
-            .parse::<i32>()
-            .map_err(|e| e.to_string())?;
-        let y = parts[1]
-            .trim()
-            .parse::<i32>()
-            .map_err(|e| e.to_string())?;
+        let x = parts[0].trim().parse::<i32>().map_err(|e| e.to_string())?;
+        let y = parts[1].trim().parse::<i32>().map_err(|e| e.to_string())?;
         Ok(Position { x, y })
     }
 }

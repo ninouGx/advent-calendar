@@ -1,24 +1,23 @@
-use std::{ collections::{ HashMap, HashSet }, time::Duration };
-use progress_timer::time_function;
-use aoc_utils::{ Position, Direction, display_grid_animated };
+use aoc_utils::{Direction, Position, display_grid_animated};
+use std::{
+    collections::{HashMap, HashSet},
+};
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let splitter_hashset: std::collections::HashSet<Position> = input
         .lines()
         .enumerate()
         .flat_map(|(y, line)| {
-            line.chars()
-                .enumerate()
-                .filter_map(move |(x, ch)| {
-                    if ch == '^' {
-                        Some(Position {
-                            x: x as i32,
-                            y: y as i32,
-                        })
-                    } else {
-                        None
-                    }
-                })
+            line.chars().enumerate().filter_map(move |(x, ch)| {
+                if ch == '^' {
+                    Some(Position {
+                        x: x as i32,
+                        y: y as i32,
+                    })
+                } else {
+                    None
+                }
+            })
         })
         .collect();
 
@@ -33,8 +32,8 @@ fn part1(input: &str) -> usize {
                     x: index as i32,
                     y: 0,
                 }]
-                    .into_iter()
-                    .collect()
+                .into_iter()
+                .collect(),
             );
             map
         })
@@ -46,14 +45,7 @@ fn part1(input: &str) -> usize {
     (0..height).for_each(|step| {
         let step = step as usize;
         let all_lasers: HashSet<Position> = laser_cache.values().flatten().cloned().collect();
-        display_grid_animated(
-            [
-                (&splitter_hashset, '^'),
-                (&all_lasers, '|'),
-            ],
-            step,
-            500
-        );
+        display_grid_animated([(&splitter_hashset, '^'), (&all_lasers, '|')], step, 500);
         let positions: Vec<Position> = laser_cache
             .get(&step)
             .unwrap_or(&HashSet::new())
@@ -83,23 +75,21 @@ fn part1(input: &str) -> usize {
     nb_split
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let splitter_hashset: std::collections::HashSet<Position> = input
         .lines()
         .enumerate()
         .flat_map(|(y, line)| {
-            line.chars()
-                .enumerate()
-                .filter_map(move |(x, ch)| {
-                    if ch == '^' {
-                        Some(Position {
-                            x: x as i32,
-                            y: y as i32,
-                        })
-                    } else {
-                        None
-                    }
-                })
+            line.chars().enumerate().filter_map(move |(x, ch)| {
+                if ch == '^' {
+                    Some(Position {
+                        x: x as i32,
+                        y: y as i32,
+                    })
+                } else {
+                    None
+                }
+            })
         })
         .collect();
 
@@ -114,7 +104,7 @@ fn part2(input: &str) -> usize {
                     x: index as i32,
                     y: 0,
                 },
-                1
+                1,
             );
             map.insert(0, inner_map);
             map
@@ -134,7 +124,12 @@ fn part2(input: &str) -> usize {
             .collect();
 
         for pos in positions {
-            let current_paths = laser_cache.get(&step).unwrap().get(&pos).cloned().unwrap_or(0);
+            let current_paths = laser_cache
+                .get(&step)
+                .unwrap()
+                .get(&pos)
+                .cloned()
+                .unwrap_or(0);
             if splitter_hashset.contains(&pos.get_adjacent(&Direction::South)) {
                 let south_east = pos.get_adjacent(&Direction::SouthEast);
                 let south_west = pos.get_adjacent(&Direction::SouthWest);
@@ -179,25 +174,6 @@ fn part2(input: &str) -> usize {
         .unwrap_or(0)
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -209,7 +185,8 @@ mod tests {
 ^S.
 ...
 .^.
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 1);
     }
@@ -222,7 +199,8 @@ mod tests {
 ..^.
 .^..
 ....
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 2);
     }
@@ -235,7 +213,8 @@ mod tests {
 ..^.
 .^..
 ....
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 3);
     }
@@ -248,7 +227,8 @@ mod tests {
 ..^.
 .^.^
 ^...
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 5);
     }
@@ -259,7 +239,8 @@ mod tests {
 edge
 case
 test
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

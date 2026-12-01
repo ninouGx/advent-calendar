@@ -1,3 +1,15 @@
 [workspace]
-members = ["aoc_utils", "year_2024", "year_2025"]
-resolver = "2"
+members = ["aoc_utils", "year_2024", "year_2025", "year_2026"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+aoc_utils = { path = "aoc_utils" }
+progress_timer = { git = "https://github.com/ninouGx/progress-timer", version = "0.3" }
+clap = { version = "4.5", features = ["derive"] }
+toml = "0.9"
+rayon = "1.11"
+fancy-regex = "0.16"
+good_lp = "1.14"

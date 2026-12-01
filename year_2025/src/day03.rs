@@ -1,5 +1,3 @@
-use std::time::Duration;
-use progress_timer::time_function;
 
 #[allow(dead_code)]
 #[deprecated(note = "This implementation is only working for number sizes of 2")]
@@ -17,7 +15,10 @@ fn biggest_nb(numbers: &Vec<char>) -> usize {
     let mut biggest_number_unit = numbers[numbers.len() - 1];
     for i in (index_of_biggest + 1..=last_index).rev() {
         if numbers[i] > biggest_number_unit {
-            println!("Updating unit from {} to {}", biggest_number_unit, numbers[i]);
+            println!(
+                "Updating unit from {} to {}",
+                biggest_number_unit, numbers[i]
+            );
             biggest_number_unit = numbers[i];
         }
     }
@@ -48,7 +49,7 @@ fn biggest_nb_x_sizes(numbers: &Vec<char>, size: usize) -> usize {
     biggest_number_str.parse::<usize>().unwrap()
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     input
         .lines()
         .map(|line| {
@@ -58,7 +59,7 @@ fn part1(input: &str) -> usize {
         .sum::<usize>()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     input
         .lines()
         .map(|line| {
@@ -68,25 +69,6 @@ fn part2(input: &str) -> usize {
         .sum::<usize>()
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -94,44 +76,54 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "\
-121128";
+        let input = r#"
+121128
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 28);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "\
-999210";
+        let input = r#"
+999210
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 99);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
-811111111111119";
+        let input = r#"
+811111111111119
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 811111111119);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
+        let input = r#"
 another
 part2
-case";
+case
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_edge_case() {
-        let input = "\
+        let input = r#"
 edge
 case
-test";
+test
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

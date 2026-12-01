@@ -1,5 +1,4 @@
-use std::{ str::FromStr, time::Duration };
-use progress_timer::time_function;
+use std::{str::FromStr };
 
 #[derive(Debug)]
 enum Rotation {
@@ -25,7 +24,9 @@ impl FromStr for Move {
                 return Err(format!("Invalid rotation: {}", first_char));
             }
         };
-        let steps: u32 = s[1..].parse().map_err(|e| format!("Failed to parse steps: {}", e))?;
+        let steps: u32 = s[1..]
+            .parse()
+            .map_err(|e| format!("Failed to parse steps: {}", e))?;
         Ok(Move { rotation, steps })
     }
 }
@@ -39,12 +40,9 @@ impl Move {
     }
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let mut password: usize = 0;
-    let moves: Vec<Move> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+    let moves: Vec<Move> = input.lines().map(|line| line.parse().unwrap()).collect();
     let mut position: i32 = 50;
     for mv in moves {
         position = (position + mv.get_offset()) % 100;
@@ -110,10 +108,7 @@ fn part1(input: &str) -> usize {
 /// > **The O(n) step-by-step simulation is the only truly correct approach.**
 fn part2_old(input: &str) -> usize {
     let mut password: usize = 0;
-    let moves: Vec<Move> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+    let moves: Vec<Move> = input.lines().map(|line| line.parse().unwrap()).collect();
     let mut position: i32 = 50;
     for mv in moves {
         let new_position = position + mv.get_offset();
@@ -139,12 +134,9 @@ fn part2_old(input: &str) -> usize {
     password
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let mut password: usize = 0;
-    let moves: Vec<Move> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+    let moves: Vec<Move> = input.lines().map(|line| line.parse().unwrap()).collect();
     let mut position: i32 = 50;
     for mv in moves {
         let old_position = position;
@@ -169,25 +161,6 @@ fn part2(input: &str) -> usize {
     password
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -195,50 +168,60 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "\
+        let input = r#"
 test
 input
-here";
+here
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "\
+        let input = r#"
 another
 test
-case";
+case
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
+        let input = r#"
 R1000
-L80";
+L80
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 11);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
+        let input = r#"
 R50
 R0
 L0
-R100";
+R100
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 2);
     }
 
     #[test]
     fn test_part2_edge_case() {
-        let input = "\
+        let input = r#"
 L50
 L49
-R99";
+R99
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 2);
     }

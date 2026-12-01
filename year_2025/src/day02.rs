@@ -1,7 +1,6 @@
-use std::{ sync::OnceLock, time::Duration };
 use fancy_regex::Regex;
-use progress_timer::time_function;
 use rayon::prelude::*;
+use std::{sync::OnceLock };
 
 static RE_REPEAT_SEVERAL: OnceLock<Regex> = OnceLock::new();
 
@@ -29,7 +28,7 @@ fn parse_range(range: &str) -> (usize, usize) {
     (start, end)
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let ranges: Vec<(usize, usize)> = input.trim().split(',').map(parse_range).collect();
 
     ranges
@@ -39,7 +38,7 @@ fn part1(input: &str) -> usize {
         .sum::<usize>()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let ranges: Vec<(usize, usize)> = input.trim().split(',').map(parse_range).collect();
 
     ranges
@@ -49,26 +48,6 @@ fn part2(input: &str) -> usize {
         .sum::<usize>()
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -76,48 +55,58 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "\
+        let input = r#"
 test
 input
-here";
+here
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "\
+        let input = r#"
 another
 test
-case";
+case
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
+        let input = r#"
 part2
 test
-input";
+input
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
-95-115";
+        let input = r#"
+95-115
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 99 + 111);
     }
 
     #[test]
     fn test_part2_edge_case() {
-        let input = "\
+        let input = r#"
 edge
 case
-test";
+test
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

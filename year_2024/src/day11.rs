@@ -1,6 +1,5 @@
-use std::{ collections::HashMap, str::FromStr, time::Duration };
-use progress_timer::time_function;
-use rayon::iter::{ IntoParallelRefIterator, ParallelIterator };
+use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
+use std::{collections::HashMap, str::FromStr };
 
 struct DataLine {
     stones: Vec<u64>,
@@ -21,7 +20,9 @@ impl DataLine {
                 let val_str = val.to_string();
                 let (left, right) = val_str.split_at(val_str.len() / 2);
                 let left_stone = left.parse::<u64>().expect("It should parse a number (u64)");
-                let right_stone = right.parse::<u64>().expect("It should parse a number (u64)");
+                let right_stone = right
+                    .parse::<u64>()
+                    .expect("It should parse a number (u64)");
                 self.replace(index, left_stone);
                 self.stones.insert((index as usize) + 1, right_stone);
                 true
@@ -35,17 +36,23 @@ impl DataLine {
 
     fn nb_map(&self, nb: u64) -> Vec<u64> {
         match nb {
-            0 => { vec![1] }
+            0 => {
+                vec![1]
+            }
             val if val.to_string().len() % 2 == 0 => {
                 let val_str = val.to_string();
                 let (left, right) = val_str.split_at(val_str.len() / 2);
 
                 let left_stone = left.parse::<u64>().expect("It should parse a number (u64)");
-                let right_stone = right.parse::<u64>().expect("It should parse a number (u64)");
+                let right_stone = right
+                    .parse::<u64>()
+                    .expect("It should parse a number (u64)");
 
                 vec![left_stone, right_stone]
             }
-            _ => { vec![nb * 2024] }
+            _ => {
+                vec![nb * 2024]
+            }
         }
     }
 
@@ -69,7 +76,7 @@ impl DataLine {
         nb: u64,
         iter_nb: u32,
         nb_of_iter: u32,
-        cache: &mut HashMap<(u64, u32), u64>
+        cache: &mut HashMap<(u64, u32), u64>,
     ) -> u64 {
         if let Some(&result) = cache.get(&(nb, iter_nb)) {
             return result;
@@ -103,16 +110,17 @@ impl FromStr for DataLine {
     }
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let mut data = DataLine::from_str(input).unwrap();
     data.do_an_iter(25);
     data.stones.len()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let data = DataLine::from_str(input).unwrap();
     let nb_iter = 75;
-    let sum: u64 = data.stones
+    let sum: u64 = data
+        .stones
         .par_iter()
         .map(|&stone| {
             let mut cache = HashMap::new();
@@ -122,25 +130,6 @@ fn part2(input: &str) -> usize {
     sum as usize
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -148,44 +137,56 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "0 1 10 99 999";
+        let input = r#"
+0 1 10 99 999
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "125 17";
+        let input = r#"
+125 17
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
+        let input = r#"
 part2
 test
-input";
+input
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
+        let input = r#"
 another
 part2
-case";
+case
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_edge_case() {
-        let input = "\
+        let input = r#"
 edge
 case
-test";
+test
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

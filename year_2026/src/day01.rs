@@ -1,7 +1,6 @@
-use std::{ collections::HashMap, time::Duration };
-use progress_timer::time_function;
+use std::{collections::HashMap };
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let list: Vec<usize> = input
         .trim()
         .lines()
@@ -20,17 +19,12 @@ fn part1(input: &str) -> usize {
     }
     let mut mappy: Vec<(usize, usize)> = biggest.into_iter().collect();
     mappy.sort_by(|(_, v1), (_, v2)| v1.cmp(v2));
-    let max_three: Vec<usize> = mappy
-        .iter()
-        .rev()
-        .take(3)
-        .map(|(k, _)| *k)
-        .collect();
+    let max_three: Vec<usize> = mappy.iter().rev().take(3).map(|(k, _)| *k).collect();
 
     max_three.iter().product()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let list: Vec<usize> = input
         .trim()
         .lines()
@@ -49,34 +43,11 @@ fn part2(input: &str) -> usize {
     }
     let mut mappy: Vec<(usize, usize)> = biggest.into_iter().collect();
     mappy.sort_by(|(_, v1), (_, v2)| v1.cmp(v2));
-    let max_three: Vec<usize> = mappy
-        .iter()
-        .take(3)
-        .map(|(k, _)| *k)
-        .collect();
+    let max_three: Vec<usize> = mappy.iter().take(3).map(|(k, _)| *k).collect();
 
     max_three.iter().product()
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -88,7 +59,8 @@ mod tests {
 2
 3
 4
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 2 * 3 * 4);
     }
@@ -99,7 +71,8 @@ mod tests {
 2
 2
 2
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 2);
     }
@@ -110,7 +83,8 @@ mod tests {
 part2
 test
 input
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -121,7 +95,8 @@ input
 another
 part2
 case
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -132,7 +107,8 @@ case
 edge
 case
 test
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

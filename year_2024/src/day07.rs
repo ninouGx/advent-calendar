@@ -1,6 +1,5 @@
-use std::{ str::FromStr, time::Duration };
+use std::{str::FromStr };
 
-use progress_timer::time_function;
 
 #[derive(Clone)]
 struct DataLine {
@@ -14,7 +13,9 @@ impl FromStr for DataLine {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<&str> = s.split(':').collect();
 
-        let result = parts[0].parse().map_err(|_| "Failed to parse result as number".to_string())?;
+        let result = parts[0]
+            .parse()
+            .map_err(|_| "Failed to parse result as number".to_string())?;
 
         let values = parts[1]
             .split_ascii_whitespace()
@@ -69,7 +70,7 @@ fn get_combination(size: usize, line: &DataLine, combination: usize) -> usize {
 fn get_combination_with_concatenation(
     size: usize,
     line: &DataLine,
-    mut combination: usize
+    mut combination: usize,
 ) -> usize {
     let mut result: usize = line.values[0];
 
@@ -103,7 +104,7 @@ fn get_combination_with_concatenation(
     result
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let operations: Vec<DataLine> = input
         .lines()
         .map(|line| DataLine::from_str(line).unwrap())
@@ -115,7 +116,7 @@ fn part1(input: &str) -> usize {
         .sum()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let operations: Vec<DataLine> = input
         .lines()
         .map(|line| DataLine::from_str(line).unwrap())
@@ -127,27 +128,6 @@ fn part2(input: &str) -> usize {
         .sum()
 }
 
-fn main() {
-    let is_test = false;
-
-    let input = aoc_utils::get_input_for_day(is_test);
-
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {

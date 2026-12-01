@@ -1,4 +1,3 @@
-use std::time::Duration;
 
 struct Range {
     start: usize,
@@ -29,7 +28,6 @@ impl Range {
         self.end - self.start + 1
     }
 }
-use progress_timer::time_function;
 
 fn parse_range(range: &str) -> Range {
     let mut parts = range.split('-');
@@ -38,7 +36,7 @@ fn parse_range(range: &str) -> Range {
     Range { start, end }
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let ranges = input
         .split("\n\n")
         .next()
@@ -54,11 +52,11 @@ fn part1(input: &str) -> usize {
         .lines()
         .into_iter()
         .map(|nb| nb.parse::<usize>().unwrap())
-        .filter(|&nb| { ranges.iter().any(|range| range.contains(nb)) })
+        .filter(|&nb| ranges.iter().any(|range| range.contains(nb)))
         .count()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let mut ranges: Vec<Range> = input
         .split("\n\n")
         .next()
@@ -85,25 +83,6 @@ fn part2(input: &str) -> usize {
         .sum()
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -111,50 +90,60 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "\
+        let input = r#"
 test
 input
-here";
+here
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "\
+        let input = r#"
 another
 test
-case";
+case
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
+        let input = r#"
 part2
 test
-input";
+input
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
+        let input = r#"
 another
 part2
-case";
+case
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_edge_case() {
-        let input = "\
+        let input = r#"
 edge
 case
-test";
+test
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

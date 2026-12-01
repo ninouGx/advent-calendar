@@ -1,11 +1,9 @@
-use std::str::FromStr;
-use std::time::Duration;
-use progress_timer::time_function;
 use aoc_utils::Grid;
+use std::str::FromStr;
 
 const ROLL_CHAR: char = '@';
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let grid = Grid::from_str(input).unwrap();
     grid.data
         .iter()
@@ -16,19 +14,17 @@ fn part1(input: &str) -> usize {
             }
             let pos = grid.get_position_index(*i);
             let neighbors = grid.check_all_directions(&pos);
-            neighbors
-                .iter()
-                .filter(|&c| c == &ROLL_CHAR)
-                .count() < 4
+            neighbors.iter().filter(|&c| c == &ROLL_CHAR).count() < 4
         })
         .count()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let mut grid = Grid::from_str(input).unwrap();
     let mut sum = 0;
     loop {
-        let indices_to_remove: Vec<usize> = grid.data
+        let indices_to_remove: Vec<usize> = grid
+            .data
             .iter()
             .enumerate()
             .filter(|&(ref i, &c)| {
@@ -37,10 +33,7 @@ fn part2(input: &str) -> usize {
                 }
                 let pos = grid.get_position_index(*i);
                 let neighbors = grid.check_all_directions(&pos);
-                neighbors
-                    .iter()
-                    .filter(|&c| c == &ROLL_CHAR)
-                    .count() < 4
+                neighbors.iter().filter(|&c| c == &ROLL_CHAR).count() < 4
             })
             .map(|(i, _)| i)
             .collect();
@@ -59,25 +52,6 @@ fn part2(input: &str) -> usize {
     sum
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -85,50 +59,60 @@ mod tests {
 
     #[test]
     fn test_part1_example1() {
-        let input = "\
+        let input = r#"
 @.@
 .@.
-@.@";
+@.@
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 4);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input = "\
+        let input = r#"
 @@@
 @@@
-@@@";
+@@@
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 4);
     }
 
     #[test]
     fn test_part2_example1() {
-        let input = "\
+        let input = r#"
 part2
 test
-input";
+input
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_example2() {
-        let input = "\
+        let input = r#"
 another
 part2
-case";
+case
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_part2_edge_case() {
-        let input = "\
+        let input = r#"
 edge
 case
-test";
+test
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

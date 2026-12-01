@@ -1,6 +1,5 @@
-use std::{ str::FromStr, time::Duration };
-use progress_timer::time_function;
 use good_lp::*;
+use std::{str::FromStr };
 
 struct Machine {
     wanted_lights: usize,
@@ -93,12 +92,10 @@ impl FromStr for Machine {
         let elems = s.split_ascii_whitespace().collect::<Vec<&str>>();
         let wanted_binary = elems[0]
             .chars()
-            .filter_map(|c| {
-                match c {
-                    '#' => Some('1'),
-                    '.' => Some('0'),
-                    _ => None,
-                }
+            .filter_map(|c| match c {
+                '#' => Some('1'),
+                '.' => Some('0'),
+                _ => None,
             })
             .collect::<String>();
         let wanted_lights = usize::from_str_radix(&wanted_binary, 2).map_err(|_| ())?;
@@ -143,7 +140,7 @@ impl FromStr for Machine {
     }
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let machines: Vec<Machine> = input
         .lines()
         .map(|line| Machine::from_str(line).unwrap())
@@ -161,7 +158,7 @@ fn part1(input: &str) -> usize {
         .sum()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let machines: Vec<Machine> = input
         .lines()
         .map(|line| Machine::from_str(line).unwrap())
@@ -179,25 +176,6 @@ fn part2(input: &str) -> usize {
         .sum()
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -207,18 +185,19 @@ mod tests {
     fn test_part1_example1() {
         let input = r#"
 [.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 2);
     }
 
     #[test]
     fn test_part1_example2() {
-        let input =
-            r#"
+        let input = r#"
 [...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 3 + 2);
     }
@@ -227,7 +206,8 @@ mod tests {
     fn test_part2_example1() {
         let input = r#"
 [.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 10);
     }
@@ -236,7 +216,8 @@ mod tests {
     fn test_part2_example2() {
         let input = r#"
 [...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 12);
     }
@@ -247,7 +228,8 @@ mod tests {
 edge
 case
 test
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

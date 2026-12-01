@@ -1,6 +1,5 @@
-use std::{ cmp::Reverse, collections::HashSet, fmt::Display, str::FromStr, time::Duration };
-use progress_timer::time_function;
 use aoc_utils::create_pairs;
+use std::{cmp::Reverse, collections::HashSet, fmt::Display, str::FromStr };
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct Coordinate {
@@ -26,9 +25,15 @@ impl FromStr for Coordinate {
         if parts.len() != 3 {
             return Err(format!("Invalid coordinate format: {}", s));
         }
-        let x = parts[0].parse::<i32>().map_err(|e| format!("Failed to parse x: {}", e))?;
-        let y = parts[1].parse::<i32>().map_err(|e| format!("Failed to parse y: {}", e))?;
-        let z = parts[2].parse::<i32>().map_err(|e| format!("Failed to parse z: {}", e))?;
+        let x = parts[0]
+            .parse::<i32>()
+            .map_err(|e| format!("Failed to parse x: {}", e))?;
+        let y = parts[1]
+            .parse::<i32>()
+            .map_err(|e| format!("Failed to parse y: {}", e))?;
+        let z = parts[2]
+            .parse::<i32>()
+            .map_err(|e| format!("Failed to parse z: {}", e))?;
         Ok(Coordinate { x, y, z })
     }
 }
@@ -39,11 +44,8 @@ impl Display for Coordinate {
     }
 }
 
-fn part1(input: &str) -> usize {
-    let coordinates: Vec<Coordinate> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+pub fn part1(input: &str) -> usize {
+    let coordinates: Vec<Coordinate> = input.lines().map(|line| line.parse().unwrap()).collect();
     let mut sorted = create_pairs(&coordinates);
     sorted.sort_by(|(a, b), (c, d)| {
         let dist1 = a.euclidean_distance(b);
@@ -88,11 +90,8 @@ fn part1(input: &str) -> usize {
         .product()
 }
 
-fn part2(input: &str) -> usize {
-    let coordinates: Vec<Coordinate> = input
-        .lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+pub fn part2(input: &str) -> usize {
+    let coordinates: Vec<Coordinate> = input.lines().map(|line| line.parse().unwrap()).collect();
     let coords_len = coordinates.len();
     let mut sorted = create_pairs(&coordinates);
     sorted.sort_by(|(a, b), (c, d)| {
@@ -127,12 +126,7 @@ fn part2(input: &str) -> usize {
             }
         }
 
-        if
-            circuits
-                .iter()
-                .map(|c| c.len())
-                .sum::<usize>() == coords_len
-        {
+        if circuits.iter().map(|c| c.len()).sum::<usize>() == coords_len {
             global_making_pair = Some((coord1.clone(), coord2.clone()));
             break;
         }
@@ -143,25 +137,6 @@ fn part2(input: &str) -> usize {
     }
 }
 
-fn main() {
-    let is_test = false;
-    let input = aoc_utils::get_input_for_day(is_test);
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -172,7 +147,8 @@ mod tests {
         let input = r#"
 162,817,812
 425,690,689
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 2 * 1 * 1);
     }
@@ -185,7 +161,8 @@ mod tests {
 431,825,988
 906,360,560
 805,96,715
-"#.trim();
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 3 * 2 * 1);
     }
@@ -196,7 +173,8 @@ mod tests {
 part2
 test
 input
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -207,7 +185,8 @@ input
 another
 part2
 case
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -218,7 +197,8 @@ case
 edge
 case
 test
-"#.trim();
+"#
+        .trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

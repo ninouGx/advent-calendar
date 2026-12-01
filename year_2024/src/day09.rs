@@ -1,6 +1,4 @@
-use std::time::Duration;
 
-use progress_timer::time_function;
 
 #[derive(Clone)]
 struct Hole {
@@ -91,7 +89,7 @@ fn get_holes_files(compute: &[Option<usize>]) -> (Vec<Hole>, Vec<Hole>) {
     (holes, files)
 }
 
-fn part1(input: &str) -> usize {
+pub fn part1(input: &str) -> usize {
     let disk: Vec<char> = input.chars().collect();
     let mut computed: Vec<Option<usize>> = compute_disk(disk);
 
@@ -133,7 +131,7 @@ fn part1(input: &str) -> usize {
         .sum()
 }
 
-fn part2(input: &str) -> usize {
+pub fn part2(input: &str) -> usize {
     let disk: Vec<char> = input.chars().collect();
     let computed: Vec<Option<usize>> = compute_disk(disk);
     let (mut holes, mut files) = get_holes_files(&computed);
@@ -169,26 +167,6 @@ fn part2(input: &str) -> usize {
         .sum()
 }
 
-fn main() {
-    let is_test = false;
-
-    let input = aoc_utils::get_input_for_day(is_test);
-
-    let result_part_1 = time_function(
-        "Part 1",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part1(&input)
-    );
-    println!("Part 1: {}", result_part_1);
-    let result_part_2 = time_function(
-        "Part 2",
-        Duration::from_secs(5),
-        Duration::from_millis(100),
-        || part2(&input)
-    );
-    println!("Part 2: {}", result_part_2);
-}
 
 #[cfg(test)]
 mod tests {
@@ -197,28 +175,41 @@ mod tests {
     fn transform_string_to_compute(str: &str) -> Vec<Option<usize>> {
         str.chars()
             .map(|c| {
-                if c == '.' { None } else { c.to_digit(10).map(|d| d as usize) }
+                if c == '.' {
+                    None
+                } else {
+                    c.to_digit(10).map(|d| d as usize)
+                }
             })
             .collect()
     }
 
     #[test]
     fn test_part1_example1() {
-        let input = "112";
+        let input = r#"
+112
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 3);
     }
 
     #[test]
     fn test_part1_base_example() {
-        let input = "1";
+        let input = r#"
+1
+"#
+        .trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
 
     #[test]
     fn test_compute() {
-        let input = "12345";
+        let input = r#"
+12345
+"#
+        .trim();
         let expected_compute = "0..111....22222";
 
         let disk: Vec<char> = input.chars().collect();
@@ -230,7 +221,10 @@ mod tests {
 
     #[test]
     fn test_compute2() {
-        let input = "1234";
+        let input = r#"
+1234
+"#
+        .trim();
         let expected_compute = "0..111....";
 
         let disk: Vec<char> = input.chars().collect();
