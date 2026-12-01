@@ -1,7 +1,8 @@
+from pathlib import Path
 from re import sub
 # Find the sum of all numbers in the input file by removing anything that insn't a number
 
-file_path = "/home/ninou/Documents/Dev/AdventCalendar/2023/#1/input.txt"
+file_path = Path(__file__).parent / "input.txt"
 dictNbStr = {
     "one": "o1e",
     "two": "t2o",

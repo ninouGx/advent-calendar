@@ -1,6 +1,7 @@
+from pathlib import Path
 from re import sub
 
-file_path = "/home/ninou/Documents/Dev/AdventCalendar/2023/#2/input.txt"
+file_path = Path(__file__).parent / "input.txt"
 color_loaded = {
     "red": 12,
     "green": 13,
