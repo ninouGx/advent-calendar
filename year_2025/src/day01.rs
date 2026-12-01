@@ -1,4 +1,4 @@
-use std::{str::FromStr };
+use std::{ str::FromStr };
 
 #[derive(Debug)]
 enum Rotation {
@@ -24,9 +24,7 @@ impl FromStr for Move {
                 return Err(format!("Invalid rotation: {}", first_char));
             }
         };
-        let steps: u32 = s[1..]
-            .parse()
-            .map_err(|e| format!("Failed to parse steps: {}", e))?;
+        let steps: u32 = s[1..].parse().map_err(|e| format!("Failed to parse steps: {}", e))?;
         Ok(Move { rotation, steps })
     }
 }
@@ -42,7 +40,10 @@ impl Move {
 
 pub fn part1(input: &str) -> usize {
     let mut password: usize = 0;
-    let moves: Vec<Move> = input.lines().map(|line| line.parse().unwrap()).collect();
+    let moves: Vec<Move> = input
+        .lines()
+        .map(|line| line.parse().unwrap())
+        .collect();
     let mut position: i32 = 50;
     for mv in moves {
         position = (position + mv.get_offset()) % 100;
@@ -106,9 +107,12 @@ pub fn part1(input: &str) -> usize {
 /// ## Conclusion
 ///
 /// > **The O(n) step-by-step simulation is the only truly correct approach.**
-fn part2_old(input: &str) -> usize {
+fn _part2_old(input: &str) -> usize {
     let mut password: usize = 0;
-    let moves: Vec<Move> = input.lines().map(|line| line.parse().unwrap()).collect();
+    let moves: Vec<Move> = input
+        .lines()
+        .map(|line| line.parse().unwrap())
+        .collect();
     let mut position: i32 = 50;
     for mv in moves {
         let new_position = position + mv.get_offset();
@@ -136,10 +140,13 @@ fn part2_old(input: &str) -> usize {
 
 pub fn part2(input: &str) -> usize {
     let mut password: usize = 0;
-    let moves: Vec<Move> = input.lines().map(|line| line.parse().unwrap()).collect();
+    let moves: Vec<Move> = input
+        .lines()
+        .map(|line| line.parse().unwrap())
+        .collect();
     let mut position: i32 = 50;
     for mv in moves {
-        let old_position = position;
+        let _old_position = position;
         let mut click_zero = 0;
         let sign = mv.get_offset().signum();
         for _ in 0..mv.steps {
@@ -161,7 +168,6 @@ pub fn part2(input: &str) -> usize {
     password
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -172,8 +178,7 @@ mod tests {
 test
 input
 here
-"#
-        .trim();
+"#.trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -184,8 +189,7 @@ here
 another
 test
 case
-"#
-        .trim();
+"#.trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -195,8 +199,7 @@ case
         let input = r#"
 R1000
 L80
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 11);
     }
@@ -208,8 +211,7 @@ R50
 R0
 L0
 R100
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 2);
     }
@@ -220,8 +222,7 @@ R100
 L50
 L49
 R99
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 2);
     }

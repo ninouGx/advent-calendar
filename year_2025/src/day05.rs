@@ -1,4 +1,3 @@
-
 struct Range {
     start: usize,
     end: usize,
@@ -9,7 +8,7 @@ impl Range {
         nb >= self.start && nb <= self.end
     }
 
-    fn is_overlapping(&self, other: &Range) -> bool {
+    fn _is_overlapping(&self, other: &Range) -> bool {
         self.start <= other.end && other.start <= self.end
     }
 
@@ -83,7 +82,6 @@ pub fn part2(input: &str) -> usize {
         .sum()
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -94,8 +92,7 @@ mod tests {
 test
 input
 here
-"#
-        .trim();
+"#.trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -106,8 +103,7 @@ here
 another
 test
 case
-"#
-        .trim();
+"#.trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -118,8 +114,7 @@ case
 part2
 test
 input
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -130,8 +125,7 @@ input
 another
 part2
 case
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
@@ -142,8 +136,7 @@ case
 edge
 case
 test
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }

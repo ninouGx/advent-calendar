@@ -1,5 +1,3 @@
-use std::{collections::HashMap };
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 enum Operator {
     Add,
@@ -21,26 +19,26 @@ impl Operator {
 }
 
 struct Problem {
-    numbersCache: std::collections::HashMap<usize, Vec<usize>>,
-    operatorCache: std::collections::HashMap<usize, Operator>,
-    sizeCache: std::collections::HashMap<usize, usize>,
+    numbers_cache: std::collections::HashMap<usize, Vec<usize>>,
+    operator_cache: std::collections::HashMap<usize, Operator>,
+    size_cache: std::collections::HashMap<usize, usize>,
 }
 
 impl Problem {
     fn add_number(&mut self, id: usize, number: usize) {
-        self.numbersCache.entry(id).or_default().push(number);
+        self.numbers_cache.entry(id).or_default().push(number);
     }
 
     fn set_operator(&mut self, id: usize, operator: Operator) {
-        self.operatorCache.insert(id, operator);
+        self.operator_cache.insert(id, operator);
     }
 
     fn solve(&self) -> usize {
-        self.operatorCache
+        self.operator_cache
             .iter()
             .map(|(&id, &op)| {
                 let binding = Vec::new();
-                let numbers = self.numbersCache.get(&id).unwrap_or(&binding);
+                let numbers = self.numbers_cache.get(&id).unwrap_or(&binding);
                 do_the_math(op, numbers)
             })
             .sum()
@@ -56,15 +54,17 @@ fn do_the_math(op: Operator, nbs: &Vec<usize>) -> usize {
     }
 }
 
-fn count_nb_whitespaces(s: &str) -> usize {
-    s.chars().filter(|c| c.is_whitespace()).count()
+fn _count_nb_whitespaces(s: &str) -> usize {
+    s.chars()
+        .filter(|c| c.is_whitespace())
+        .count()
 }
 
 pub fn part1(input: &str) -> usize {
     let mut pb = Problem {
-        numbersCache: std::collections::HashMap::new(),
-        operatorCache: std::collections::HashMap::new(),
-        sizeCache: std::collections::HashMap::new(),
+        numbers_cache: std::collections::HashMap::new(),
+        operator_cache: std::collections::HashMap::new(),
+        size_cache: std::collections::HashMap::new(),
     };
     input.lines().for_each(|line| {
         line.split_ascii_whitespace()
@@ -83,27 +83,30 @@ pub fn part1(input: &str) -> usize {
 
 pub fn part2(input: &str) -> usize {
     let mut pb = Problem {
-        numbersCache: std::collections::HashMap::new(),
-        operatorCache: std::collections::HashMap::new(),
-        sizeCache: std::collections::HashMap::new(),
+        numbers_cache: std::collections::HashMap::new(),
+        operator_cache: std::collections::HashMap::new(),
+        size_cache: std::collections::HashMap::new(),
     };
 
     let chars: Vec<char> = input.lines().last().unwrap().chars().collect();
     let mut prev_index: Option<usize> = None;
 
-    chars.iter().enumerate().for_each(|(index, &elem)| {
-        if let Some(op) = Operator::from_str(&elem.to_string()) {
-            if let Some(prev) = prev_index {
-                let size = index - prev;
-                pb.sizeCache.insert(prev, size);
+    chars
+        .iter()
+        .enumerate()
+        .for_each(|(index, &elem)| {
+            if let Some(op) = Operator::from_str(&elem.to_string()) {
+                if let Some(prev) = prev_index {
+                    let size = index - prev;
+                    pb.size_cache.insert(prev, size);
+                }
+                pb.set_operator(index, op);
+                prev_index = Some(index);
             }
-            pb.set_operator(index, op);
-            prev_index = Some(index);
-        }
-    });
+        });
     if let Some(prev) = prev_index {
         let size = chars.len() - prev;
-        pb.sizeCache.insert(prev, size);
+        pb.size_cache.insert(prev, size);
     }
 
     // Remove last line which contains operators
@@ -114,7 +117,10 @@ pub fn part2(input: &str) -> usize {
         .lines();
 
     // Collect sizeCache to avoid borrowing conflict
-    let size_entries: Vec<(usize, usize)> = pb.sizeCache.iter().map(|(&k, &v)| (k, v)).collect();
+    let size_entries: Vec<(usize, usize)> = pb.size_cache
+        .iter()
+        .map(|(&k, &v)| (k, v))
+        .collect();
 
     // Iterate over each operator position to create numbers from columns
     size_entries.iter().for_each(|&(op_index, size)| {
@@ -134,7 +140,6 @@ pub fn part2(input: &str) -> usize {
     pb.solve()
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -145,8 +150,7 @@ mod tests {
 test
 input
 here
-"#
-        .trim();
+"#.trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -157,8 +161,7 @@ here
 another
 test
 case
-"#
-        .trim();
+"#.trim();
         let result = part1(input);
         assert_eq!(result, 0);
     }
@@ -170,8 +173,7 @@ case
 23 
 314
 +  
-"#
-        .trim_matches('\n');
+"#.trim_matches('\n');
         let result = part2(input);
         assert_eq!(result, 623 + 431 + 4);
     }
@@ -193,8 +195,7 @@ case
 edge
 case
 test
-"#
-        .trim();
+"#.trim();
         let result = part2(input);
         assert_eq!(result, 0);
     }
