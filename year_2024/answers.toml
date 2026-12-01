@@ -1,0 +1,49 @@
+# Expected answers. `partN` for inputs/, `exampleN` for examples/.
+
+[day04]
+part1 = 2434
+example1 = 18
+part2 = 1835
+example2 = 9
+
+[day05]
+part1 = 5108
+example1 = 143
+part2 = 7380
+example2 = 123
+
+[day06]
+part1 = 4826
+example1 = 41
+part2 = 1721
+example2 = 6
+
+[day07]
+part1 = 20665830408335
+example1 = 3749
+part2 = 354060705047464
+example2 = 11387
+
+[day08]
+part1 = 228
+example1 = 14
+part2 = 766
+example2 = 34
+
+[day09]
+part1 = 6399153661894
+example1 = 1928
+part2 = 6421724645083
+example2 = 2858
+
+[day10]
+part1 = 746
+example1 = 36
+part2 = 1541
+example2 = 81
+
+[day11]
+part1 = 203609
+example1 = 55312
+part2 = 240954878211138
+example2 = 65601038650482
