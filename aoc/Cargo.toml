@@ -17,3 +17,4 @@ toml.workspace = true
 year_2024 = { path = "../year_2024" }
 year_2025 = { path = "../year_2025" }
 year_2026 = { path = "../year_2026" }
+year_2023 = { path = "../year_2023" }

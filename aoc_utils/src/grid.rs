@@ -48,6 +48,8 @@ impl Grid {
             .collect()
     }
 
+    // use a rotation matrix to rotate the grid depending on the angle
+    //pub fn rotate
 }
 
 impl FromStr for Grid {

@@ -1,0 +1,13 @@
+# Expected answers. `partN` for inputs/, `exampleN` for examples/.
+
+[day06]
+#part1 = 
+example1 = 288
+# part2 = 
+example2 = 71503
+
+[day07]
+part1 = 250474325
+example1 = 6440
+example2 = 5905
+# part2 =
