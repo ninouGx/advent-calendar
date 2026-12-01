@@ -1,2 +1,3 @@
 [alias]
-new-day = "run --package aoc_utils --bin new-day"
+aoc = "run --release --quiet --package aoc --bin aoc --"
+new-day = "run --quiet --package aoc --bin new-day --"

@@ -1,5 +1,6 @@
 [workspace]
-members = ["aoc_utils", "year_2024", "year_2025", "year_2026"]
+# The year crates join the workspace as path dependencies of `aoc`.
+members = ["aoc"]
 resolver = "3"
 
 [workspace.package]
