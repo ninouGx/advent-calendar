@@ -16,3 +16,9 @@ example1 = 16
 example1 = 91
 example2 = 196
 part2 = 1115
+
+[day04]
+part1 = 7924
+example1 = 31
+part2 = 1872
+example2 = 16
