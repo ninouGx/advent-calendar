@@ -6,3 +6,4 @@ edition.workspace = true
 [dependencies]
 aoc_utils.workspace = true
 itertools.workspace = true
+petgraph = "0.8.3"

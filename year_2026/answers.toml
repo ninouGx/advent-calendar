@@ -28,3 +28,9 @@ example2 = 16
 example1 = 4268
 # part2 = 
 example2 = 35332647
+
+[day06]
+# part1 = 
+example1 = 6
+part2 = 83 #46,37 -> 46+37
+example2 = 34 #12,22 -> 12+22
